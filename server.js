@@ -54,7 +54,7 @@ function cleanItems(items) {
     if (!/^\d{2,3}$/.test(num) || (num.length === 3 && type !== 'upper')) throw new Error('เลขไม่ถูกต้อง: ' + num);
     if (!(amt > 0) || amt > 1e9) throw new Error('จำนวนเงินไม่ถูกต้อง');
     const k = market + type + num, e = m.get(k);
-    e ? (e[4] = Math.round((e[4] + amt) * 100) / 100) : m.set(k, [market, type, num, amt]);
+    e ? (e[3] = Math.round((e[3] + amt) * 100) / 100) : m.set(k, [market, type, num, amt]);
   });
   return [...m.values()].map(([market, type, num, amt]) => [market, type, num, amt]);
 }
