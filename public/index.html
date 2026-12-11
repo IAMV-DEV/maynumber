@@ -4,111 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HAPPY-NUM</title>
+<meta name="theme-color" content="#1a1512">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(!sessionStorage.getItem("t001_token"))location.replace("login.html");try{var d=document.documentElement,t=localStorage.getItem("t001_theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#eef3f3;--card:#fff;--tx:#0f2a2c;--mu:#5d7476;--bd:#d5e0e0;--pr:#024950;--hd:#003135;--ok:#1b7f5c;--bad:#b4443b;--up:#87CEFA;--dn:#FFA500;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#001a1c;--card:#00282b;--tx:#e3eeee;--mu:#8fadae;--bd:#0c4146;--pr:#0f7f8a;--ok:#4fc99a;--bad:#e8786e;--up:#87CEFA;--dn:#FFA500}}
-:root[data-theme="dark"]{--bg:#001a1c;--card:#00282b;--tx:#e3eeee;--mu:#8fadae;--bd:#0c4146;--pr:#0f7f8a;--ok:#4fc99a;--bad:#e8786e;--up:#87CEFA;--dn:#FFA500}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Noto Sans Thai",sans-serif;padding:12px;max-width:1200px;margin:auto}
-h1{font-size:18px;margin:4px 0}h2{font-size:15px;margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
-label{font-size:12px;color:var(--mu);display:block}
-input,select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:7px 9px;font:inherit;width:100%}
-.f{flex:1;min-width:90px}
-button{background:var(--pr);color:#fff;border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
-button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.x{background:var(--bad)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs button.on{background:var(--pr);color:#fff}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
-th{font-size:12px;color:var(--mu)}td.r,th.r{text-align:right}
-.tag{padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#00262a}.upper{background:var(--up)}.down{background:var(--dn)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
-.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}
-.bar{height:8px;border-radius:4px;background:var(--pr);min-width:2px}
+/* ===== สี: ลดแสงจ้า, ตัวอักษรเข้มพอ (คอนทราสต์ ≥ 4.5:1) ===== */
+:root{
+--bg:#f2ede6;--card:#fdfaf6;--in:#f8f3ec;--tx:#231a14;--mu:#65564b;--bd:#ddd0c1;--ib:#8f7e6c;
+--pr:#b94a18;--ph:#a03f12;--hd:#1a1512;--gt:#8a4f14;--ok:#16704f;--bad:#c42b27;--dg:#b8302b;--dgh:#9c2622;
+--up:#9cc0d6;--dn:#f2c76e;--th:#e8906a;--kr:#9aa9dc;--fc:#1d5fd1;--hv:rgba(185,74,24,.07);
+--paybg:linear-gradient(135deg,#fff2b3,#f0d08e);--paybd:#cfae55;--paytx:#2b1400;--sh:0 1px 3px rgba(60,40,20,.08);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110f;--card:#1f1b18;--in:#171311;--tx:#ece4da;--mu:#b7a99b;--bd:#37302a;--ib:#7d6f61;
+--pr:#bf5420;--ph:#d0612b;--hd:#0f0c0a;--gt:#f0dc7c;--ok:#55cfa0;--bad:#ff8a82;--dg:#bd3a34;--dgh:#d24a43;
+--up:#7fa5bd;--dn:#dcae55;--th:#d98259;--kr:#8b9bd0;--fc:#8ab6ff;--hv:rgba(255,255,255,.06);
+--paybg:linear-gradient(135deg,#34290f,#2a2110);--paybd:#8a6d2a;--paytx:#f5e27a;--sh:none;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#14110f;--card:#1f1b18;--in:#171311;--tx:#ece4da;--mu:#b7a99b;--bd:#37302a;--ib:#7d6f61;
+--pr:#bf5420;--ph:#d0612b;--hd:#0f0c0a;--gt:#f0dc7c;--ok:#55cfa0;--bad:#ff8a82;--dg:#bd3a34;--dgh:#d24a43;
+--up:#7fa5bd;--dn:#dcae55;--th:#d98259;--kr:#8b9bd0;--fc:#8ab6ff;--hv:rgba(255,255,255,.06);
+--paybg:linear-gradient(135deg,#34290f,#2a2110);--paybd:#8a6d2a;--paytx:#f5e27a;--sh:none;color-scheme:dark;}
+
+/* ===== ตัวอักษร: ฐาน 16px ปรับขยายได้จากปุ่ม A+ / A− (ใช้หน่วย rem ทั้งหมด) ===== */
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%;scroll-padding-top:5.5rem}
+html,body{margin:0}
+body{margin:0 auto;max-width:75rem;padding:.75rem;background:var(--bg);color:var(--tx);font:1rem/1.65 "IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.4}
+h2{font-size:1.2rem;font-weight:600;margin:0 0 .85rem}
+h3{font-size:1rem;font-weight:600;margin:1rem 0 .5rem;color:var(--mu)}
+.hh{display:inline-block;font-weight:400;font-size:.9rem}
 .mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--bad)}
-.seg{display:flex;gap:8px}.seg label{flex:1;margin:0;color:var(--tx);font-size:inherit}.seg input{display:none}.seg span{display:block;text-align:center;padding:12px;border:2px solid var(--bd);border-radius:10px;cursor:pointer;font-weight:600;font-size:16px}.seg input:checked+span{background:var(--pr);color:#fff;border-color:var(--pr)}.seg.sm span{padding:6px;font-size:13px;border-width:1px}
-.big{font-size:32px;text-align:center;padding:14px;font-weight:700;border-width:2px}
+.hint{font-size:.9375rem;line-height:1.6}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+
+/* ===== โครงหน้า ===== */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid>*{min-width:0}
+@media(max-width:56rem){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+.f{flex:1;min-width:7rem}
+.foot{margin-top:1rem;justify-content:space-between;align-items:center}.foot>b{font-size:1.25rem}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* ===== ฟอร์ม ===== */
+label{display:block;font-size:.9375rem;font-weight:500;margin-bottom:.3rem}
+label .mu{display:block;font-weight:400;font-size:.875rem}
+input,select{width:100%;min-height:3rem;background:var(--in);color:var(--tx);border:1.5px solid var(--ib);border-radius:10px;padding:.55rem .8rem;font:inherit}
+input:focus,select:focus{border-color:var(--fc)}
+::placeholder{color:var(--mu);opacity:.7}
+.big{font-size:2rem;text-align:center;padding:.4rem .75rem;font-weight:700;border-width:2px;min-height:4rem}
+.entry .f:first-child{flex:1 1 8rem}.entry .f:nth-child(2){flex:2 1 10rem}
+#bAdd{min-height:4rem;padding:.5rem 1.6rem;font-size:1.25rem}
+.wn{font-size:1.75rem;text-align:center;font-weight:700;letter-spacing:.3em;text-indent:.3em;padding:.5rem;min-height:4rem}
+input.ro{background:transparent;border-style:dashed;color:var(--mu);cursor:not-allowed}
 #cDraft{border:2px solid var(--pr)}
-.lg{max-width:380px;margin:6vh auto 0}.lg .card{padding:18px}.lg input{font-size:18px;padding:11px 12px;margin-bottom:10px}.lg .err{color:var(--bad);min-height:20px;font-size:13px;margin-bottom:6px}
-#bOut{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:12px;padding:5px 10px}
-.top{position:relative;background:linear-gradient(135deg,var(--hd),var(--pr));color:#fff;text-align:center;padding:22px 16px;border-radius:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,49,53,.28)}
-.logo{width:64px;height:64px;margin:0 auto 8px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:36px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.top h1{margin:0;font-size:24px;letter-spacing:.3px}.top .sub{color:#bfe0e2;font-size:13px;margin-top:4px}
-.tabs{justify-content:space-between}.tabs button{padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.1)}.tabs button.on{box-shadow:0 4px 12px rgba(2,73,80,.35)}
-.seg input[value=upper]+span{border-color:var(--up)}.seg input[value=down]+span{border-color:var(--dn)}
-.seg input[value=upper]:checked+span{background:var(--up);color:#00262a}.seg input[value=down]:checked+span{background:var(--dn);color:#00262a}
-.hide{display:none}
-.seg input:disabled+span{opacity:.3;cursor:not-allowed}
-.seg.mk span{font-size:18px;padding:14px}
-.wn{font-size:24px;text-align:center;font-weight:700;letter-spacing:6px;padding:10px}
-input.ro{opacity:.7;cursor:not-allowed;background:transparent;border-style:dashed}
-h3{font-size:13px;margin:12px 0 6px;color:var(--mu)}
-.kpi b.ok,.kpi b.bad{font-weight:700}
-.warn{background:rgba(255,165,0,.14);border:1px solid var(--dn);border-radius:10px;padding:10px;margin-bottom:12px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+/* ===== ปุ่ม (พื้นที่แตะ ≥ 48px) ===== */
+button{font:inherit;font-weight:600;line-height:1.3;min-height:3rem;padding:.55rem 1.1rem;border:1.5px solid transparent;border-radius:10px;background:var(--pr);color:#fff;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--ph)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.g{background:transparent;color:var(--tx);border-color:var(--ib)}
+button.g:hover:not(:disabled){background:var(--hv)}
+button.x{background:var(--dg);color:#fff}button.x:hover:not(:disabled){background:var(--dgh)}
+td button{min-height:2.5rem;padding:.2rem .9rem}
+
+/* ===== แท็บ (ติดด้านบนเวลาเลื่อน) ===== */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:.4rem 0 .6rem;margin-bottom:.4rem}
+.tabs button{background:var(--card);color:var(--tx);border:1.5px solid var(--ib);border-radius:12px;min-height:3.25rem;padding:.35rem .4rem;font-size:1rem}
+.tabs button:hover:not(:disabled){background:var(--hv)}
+.tabs button.on,.tabs button.on:hover:not(:disabled){background:var(--pr);color:#fff;border-color:var(--pr)}
+.tabs button span{display:block;font-size:1.25rem;line-height:1.25}
+@media(min-width:40.01rem){.tabs button span{display:inline;margin-right:.4rem;font-size:1.1rem}}
+
+/* ===== หัวเว็บ ===== */
+.top{position:relative;background:linear-gradient(var(--hd),var(--hd)) padding-box,linear-gradient(135deg,#c8582b 0%,#967253 35%,#fff79c 60%,#c8582b 100%) border-box;border:2px solid transparent;color:#fff;border-radius:16px;margin-bottom:.5rem;padding:.7rem 1rem}
+.top.app{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.75rem;min-width:0}
+.logo{flex:none;width:2.75rem;height:2.75rem;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(200,88,43,.75);display:grid;place-items:center;font-size:1.5rem}
+.top h1{margin:0;font-size:1.35rem;font-weight:700;letter-spacing:.02em;color:#fff}
+.top .sub{color:#ead6c4;font-size:.9rem;line-height:1.45;margin-top:.1rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.tools button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4);min-height:2.5rem;padding:.25rem .8rem;font-size:.9375rem;font-weight:500}
+.tools button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.lg{max-width:24rem;margin:6vh auto 0}
+.lg .top{text-align:center;padding:1.25rem 1rem;margin-bottom:1rem}
+.lg .logo{width:4rem;height:4rem;margin:0 auto .5rem;font-size:2.25rem}
+.lg .top h1{font-size:1.6rem}
+.lg .card{padding:1.25rem}
+.lg input{font-size:1.125rem;margin-bottom:.75rem}
+.lg .err{color:var(--bad);min-height:1.5rem;font-size:.9375rem;font-weight:500;margin-bottom:.5rem}
+
+/* ===== ตาราง ===== */
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.6rem .75rem;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{font-size:.875rem;font-weight:600;line-height:1.35;color:var(--mu);border-bottom:2px solid var(--bd);white-space:normal;vertical-align:bottom}
+tbody tr:hover{background:var(--hv)}
+td.r,th.r{text-align:right}
+td b{font-size:1.0625rem}
 tr.tot td{border-top:2px solid var(--bd);font-weight:700}
-:root{--th:#FF7A93;--kr:#A78BFA}
-.thai{background:var(--th)}.korea{background:var(--kr)}
-.mrow{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:baseline}.mrow i{font-style:normal;color:#FF9F1A;font-weight:700}
-.kpi div.pay{grid-column:span 2;background:linear-gradient(135deg,#FFA733,#FF7A00);border-color:#FF7A00;color:#2b1400;font-weight:600}.kpi div.pay b{font-size:28px;color:#2b1400}
-.po{color:#FF9F1A;font-weight:700}tr.tot td.po{font-size:16px}
-.sw{display:block;position:relative;cursor:pointer;user-select:none}
-.sw input{position:absolute;opacity:0;width:0;height:0}
-.sw-t{display:flex;position:relative;height:58px;border-radius:999px;background:var(--bg);border:2px solid var(--bd);overflow:hidden}
-.sw-t b{flex:1;display:grid;place-items:center;font-size:19px;position:relative;z-index:1;color:var(--mu);transition:color .2s}
+@media(min-width:56.01rem){.sc.tall{max-height:70vh;overflow:auto}.sc.tall th{position:sticky;top:0;background:var(--card);z-index:1}}
+.tag{display:inline-block;padding:0 .65rem;border-radius:99px;font-size:.875rem;line-height:1.6;font-weight:600;color:#00262a}
+.upper{background:var(--up)}.down{background:var(--dn)}.thai{background:var(--th)}.korea{background:var(--kr)}
+.bar{height:.6rem;border-radius:.3rem;background:var(--pr);min-width:2px}
+.mrow{display:inline-flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}.mrow i{font-style:normal;color:var(--gt);font-weight:700}
+td .mrow{flex-direction:column;gap:0;align-items:flex-start}td.r .mrow{align-items:flex-end}td .mrow i{display:none}
+.po{color:var(--gt);font-weight:700}tr.tot td.po{font-size:1.0625rem}
+
+/* ===== ตัวเลขสรุป ===== */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:1rem}
+.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.7rem .85rem;font-size:.9375rem;color:var(--mu)}
+.card .kpi div{background:var(--bg)}
+.kpi b{display:block;font-size:1.4rem;line-height:1.4;font-weight:700;color:var(--tx)}
+.kpi b.ok{color:var(--ok)}.kpi b.bad{color:var(--bad)}
+.kpi div.pay{grid-column:1/-1;background:var(--paybg);border-color:var(--paybd);color:var(--paytx);font-weight:600}
+.kpi div.pay b{font-size:1.75rem;color:var(--paytx)}
+.warn{background:rgba(240,195,106,.16);border:1.5px solid var(--dn);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;display:flex;gap:.75rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.notes{margin:.25rem 0 0;padding-left:1.3rem;color:var(--mu);font-size:.9375rem;max-width:60rem}.notes li{margin:.35rem 0}
+
+/* ===== ปุ่มเลือก (บน/ล่าง, ตัวกรอง) — มีเครื่องหมาย ✓ ไม่พึ่งสีอย่างเดียว ===== */
+.seg{display:flex;gap:.5rem}
+.seg label{flex:1;margin:0;position:relative;font-size:inherit;font-weight:600}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:3.25rem;padding:.4rem;border:2px solid var(--ib);border-radius:12px;background:var(--in);cursor:pointer;font-weight:600;font-size:1.125rem;text-align:center}
+.seg input[value=upper]+span{box-shadow:inset 0 -5px 0 var(--up)}
+.seg input[value=down]+span{box-shadow:inset 0 -5px 0 var(--dn)}
+.seg input:checked+span{background:var(--pr);color:#fff;border-color:var(--tx);box-shadow:none}
+.seg input[value=upper]:checked+span{background:var(--up);color:#00262a}
+.seg input[value=down]:checked+span{background:var(--dn);color:#00262a}
+.seg:not(.sm) input:checked+span::before{content:"✓"}
+.seg input:focus-visible+span{outline:3px solid var(--fc);outline-offset:2px}
+.seg input:disabled+span{opacity:.35;cursor:not-allowed}
+.seg.sm span{min-height:2.5rem;padding:.2rem .4rem;font-size:.95rem;border-width:1.5px}
+
+/* ===== สวิตช์ Thai / Korea ===== */
+.sw{display:block;position:relative;cursor:pointer;user-select:none;margin:0}
+.sw input{position:absolute;opacity:0;width:0;height:0;min-height:0;padding:0;border:0}
+.sw-t{display:flex;position:relative;height:3.75rem;border-radius:999px;background:var(--in);border:2px solid var(--ib);overflow:hidden}
+.sw-t b{flex:1;display:grid;place-items:center;font-size:1.25rem;position:relative;z-index:1;color:var(--mu);transition:color .2s}
 .sw-k{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--th);transition:transform .25s,background .25s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .sw input:checked+.sw-t .sw-k{transform:translateX(100%);background:var(--kr)}
 .sw input:not(:checked)+.sw-t b:first-of-type,.sw input:checked+.sw-t b:nth-of-type(2){color:#00262a}
-.sw input:focus-visible+.sw-t{outline:2px solid var(--pr);outline-offset:2px}
+.sw input:focus-visible+.sw-t{outline:3px solid var(--fc);outline-offset:2px}
+
+
+.mkrow{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.mkrow .sw{flex:1 1 14rem}.mkrow #bNew{flex:1 1 12rem;min-height:3.75rem;font-size:1.125rem}
+.tyhead{display:flex;align-items:baseline;gap:.75rem;min-height:1.6rem;margin-bottom:.3rem}.tyhead label{margin:0}.tyhead .hint{margin:0}
+/* จอคอมพิวเตอร์: ให้การ์ดบันทึกตั๋วอยู่ในหน้าจอเดียว พร้อมคีย์เลขได้ทันที ไม่ต้องเลื่อน */
+@media(min-width:56.01rem){
+ body{padding:.5rem .75rem}
+ .top{padding:.4rem .9rem;margin-bottom:.25rem}.top .logo{width:2.25rem;height:2.25rem;font-size:1.2rem}.top h1{font-size:1.2rem}.top .sub{margin-top:0}
+ .tools button{min-height:2.25rem}
+ .tabs{padding:.25rem 0 .4rem;margin-bottom:.2rem}.tabs button{min-height:2.6rem}
+ .grid{gap:.75rem}.card{padding:.8rem 1rem;margin-bottom:.75rem}
+ h2{margin-bottom:.5rem}
+ #vEntry .mkrow #bNew,#vEntry .sw-t{min-height:0}.sw-t{height:3.25rem}.mkrow #bNew{min-height:3.25rem}
+ #vEntry .seg span{min-height:2.75rem}
+ #vEntry .big{min-height:3.5rem}#bAdd{min-height:3.5rem}
+ #dRows{}
+ #cDraft .sc{max-height:calc(100vh - 31rem);min-height:6rem;overflow:auto}
+ #cDraft .sc th{position:sticky;top:0;background:var(--card);z-index:1}
+ .sc.tall{max-height:calc(100vh - 17rem)}
+}
+/* ===== จอเล็ก ===== */
+@media(max-width:40rem){
+ body{padding:.5rem}.card{padding:.9rem}
+ .top.app .sub{display:none}
+ .entry #bAdd{flex:1 1 100%}
+ .big{font-size:1.75rem}
+ th,td{padding:.55rem .4rem}
+ #oRows td,#dRows td{white-space:normal}
+ td button{padding:.2rem .6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
-<div id="login" class="lg">
- <div class="top"><div class="logo">🎲</div><h1>NUMBER HAPPY</h1><div class="sub">เข้าสู่ระบบ</div></div>
- <div class="card">
-  <label>User</label><input id="lgU" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="user">
-  <label>Password</label><input id="lgP" type="password" autocomplete="current-password" placeholder="password">
-  <div class="err" id="lgE"></div>
-  <button id="lgB" style="width:100%;padding:12px;font-size:16px">เข้าสู่ระบบ</button>
- </div>
-</div>
 <div id="app" class="hide">
-<div class="top"><button id="bOut">ออกจากระบบ</button><div class="logo">🎲</div><h1>NUMBER HAPPY</h1><div class="sub">ระบบบันทึกตั๋วทายตัวเลข · Dashboard · ตั้งค่ารางวัล · รายงานสรุปยอด</div></div>
-<div class="tabs"><button id="tEntry" class="on">📝บันทึกตั๋ว</button><button id="tSet">⚙️ ตั้งค่า</button><button id="tRep">📊 รายงานสรุปยอด</button></div>
+<header class="top app">
+ <div class="brand"><div class="logo" aria-hidden="true">🎲</div><div><h1>NUMBER HAPPY</h1><div class="sub">ระบบบันทึกตั๋วทายตัวเลข · Dashboard · ตั้งค่ารางวัล · รายงานสรุปยอด</div></div></div>
+ <div class="tools">
+  <button id="bTheme"></button>
+  <button id="bOut">ออกจากระบบ</button>
+ </div>
+</header>
+<nav class="tabs" aria-label="เมนูหลัก"><button id="tEntry" class="on" aria-pressed="true"><span aria-hidden="true">📝</span>บันทึกตั๋ว</button><button id="tSet" aria-pressed="false"><span aria-hidden="true">⚙️</span>ตั้งค่า</button><button id="tRep" aria-pressed="false"><span aria-hidden="true">📊</span>รายงานสรุปยอด</button></nav>
 
 <div id="vEntry">
  <div class="grid">
   <div>
    <div class="card">
-    <h2>1) เลือกตลาด แล้วสร้างรายการ <span class="mu" style="font-weight:400;font-size:12px">(1 รายการมีได้ทั้ง Thai และ Korea · สลับได้ตลอด)</span></h2>
-    <label class="sw"><input type="checkbox" id="mkTg" role="switch" aria-label="สลับตลาด Thai / Korea"><span class="sw-t"><b>Thai</b><b>Korea</b><i class="sw-k"></i></span></label>
-    <button id="bNew" style="width:100%;margin-top:10px">สร้างรายการ</button>
+    <h2>1) เลือกตลาด แล้วสร้างรายการ <span class="mu hh">(1 รายการมีได้ทั้ง Thai และ Korea · สลับได้ตลอด)</span></h2>
+    <div class="mkrow"><label class="sw"><input type="checkbox" id="mkTg" role="switch" aria-label="สลับตลาด Thai / Korea"><span class="sw-t"><b>Thai</b><b>Korea</b><i class="sw-k"></i></span></label>
+    <button id="bNew">สร้างรายการ</button></div>
    </div>
    <div class="card hide" id="cDraft">
-    <h2>2) List no : <span id="dNo"></span> <span class="mu" id="dMk" style="font-weight:400;font-size:12px"></span></h2>
-    <label>ประเภท</label>
-    <div class="seg" style="margin-bottom:4px"><label><input type="radio" name="ty" value="upper" checked><span>บน</span></label><label><input type="radio" name="ty" value="down"><span>ล่าง</span></label></div>
-    <div class="mu" id="tyNote" style="font-size:12px;min-height:18px;margin-bottom:8px"></div>
-    <div class="row">
-     <div class="f"><label>เลข (2 หลัก 00–99 · 3 หลัก 000–999)</label><input class="big" id="num" inputmode="numeric" maxlength="3" placeholder="00 / 000" autocomplete="off"></div>
-     <div class="f"><label>จำนวนเงิน — กด Enter เพื่อเพิ่ม</label><input class="big" id="amt" type="number" min="1" inputmode="numeric" placeholder="0"></div>
-     <button id="bAdd" style="padding:14px 22px;font-size:18px">เพิ่ม</button>
+    <h2>2) รายการตั๋วที่ : <span id="dNo"></span> <span class="mu hh" id="dMk"></span></h2>
+    <div class="tyhead"><label>ประเภท</label><div class="mu hint" id="tyNote" aria-live="polite"></div></div>
+    <div class="seg" style="margin-bottom:.75rem"><label><input type="radio" name="ty" value="upper" checked><span>บน</span></label><label><input type="radio" name="ty" value="down"><span>ล่าง</span></label></div>
+        <div class="row entry">
+     <div class="f"><label for="num">เลข 2–3 หลัก</label><input class="big" id="num" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off" enterkeyhint="next"></div>
+     <div class="f"><label for="amt">จำนวนเงิน</label><input class="big" id="amt" type="number" min="1" inputmode="numeric" placeholder="0" enterkeyhint="done"></div>
+     <button id="bAdd">+ เพิ่ม</button>
     </div>
-    <div class="mu" style="font-size:12px;margin-top:6px">เลข 2 หลักกด Enter เพื่อไปช่องจำนวนเงิน · เลข 3 หลักจะข้ามไปช่องจำนวนเงินเอง</div>
-    <div class="sc" style="margin-top:10px"><table><thead><tr><th>ตลาด</th><th>ประเภท</th><th>Ticket</th><th class="r">Amount</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
-    <div class="row" style="margin-top:10px;justify-content:space-between">
+    <div class="mu hint" style="margin-top:.5rem; font-size:10pt;">Enter ที่ช่องเลข → ไปช่องจำนวนเงิน (เลข 3 หลักข้ามให้เอง) · Enter ที่ช่องจำนวนเงิน → เพิ่มรายการ</div>
+    <div class="sc" style="margin-top:.75rem"><table><thead><tr><th>ตลาด</th><th>ประเภท</th><th>ตั๋วหมายเลข</th><th class="r">ราคา</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+    <div class="row foot">
      <b>รวม: <span id="dTot">0</span></b>
-     <span><button class="x hide" id="bDel">ลบ list นี้</button> <button class="g" id="bCancel">ยกเลิก</button> <button id="bSubmit">บันทึกส่งตั๋ว</button></span>
+     <span class="btns"><button class="x hide" id="bDel">ลบ list นี้</button> <button class="g" id="bCancel">ยกเลิก</button> <button id="bSubmit">บันทึกส่งตั๋ว</button></span>
     </div>
    </div>
-   <div class="card"><h2>รายการที่ส่งแล้ว</h2><div class="sc"><table><thead><tr><th>List</th><th>ตลาด</th><th class="r">ตั๋ว</th><th class="r">ยอดรวม</th><th></th></tr></thead><tbody id="oRows"></tbody></table></div></div>
+   <div class="card"><h2>รายการที่ส่งแล้ว</h2><div class="sc"><table><thead><tr><th>List</th><th>ตลาด</th><th class="r">จำนวนหมายเลข</th><th class="r">ยอดรวม</th><th></th></tr></thead><tbody id="oRows"></tbody></table></div></div>
   </div>
   <div class="card">
-   <h2>📊ยอดรวมต่อเลข (มาก → น้อย)</h2>
-   <div class="seg sm" style="margin-bottom:6px"><label><input type="radio" name="fl" value="" checked><span>ทั้งหมด</span></label><label><input type="radio" name="fl" value="3"><span>3 หลัก</span></label><label><input type="radio" name="fl" value="upper"><span>บน</span></label><label><input type="radio" name="fl" value="down"><span>ล่าง</span></label></div>
-   <div class="mu" style="margin-bottom:8px;font-size:12px">รวม list ที่ส่งแล้ว + list ที่กำลังบันทึก</div>
-   <div class="sc"><table><thead><tr><th>#</th><th>ประเภท</th><th>เลข</th><th class="r">ราคารวม</th><th class="r">%</th><th></th></tr></thead><tbody id="dash"></tbody></table></div>
+   <h2>📊 ยอดรวมต่อเลข (มาก → น้อย)</h2>
+   <div class="seg sm" style="margin-bottom:.5rem"><label><input type="radio" name="fl" value="" checked><span>ทั้งหมด</span></label><label><input type="radio" name="fl" value="3"><span>3 หลัก</span></label><label><input type="radio" name="fl" value="upper"><span>บน</span></label><label><input type="radio" name="fl" value="down"><span>ล่าง</span></label></div>
+   <div class="mu hint" style="margin-bottom:.6rem">รวม list ที่ส่งแล้ว + list ที่กำลังบันทึก</div>
+   <div class="sc tall"><table><thead><tr><th>#</th><th>ประเภท</th><th>เลข</th><th class="r">ราคารวม</th><th class="r">%</th><th></th></tr></thead><tbody id="dash"></tbody></table></div>
   </div>
  </div>
 </div>
@@ -116,8 +234,16 @@ tr.tot td{border-top:2px solid var(--bd);font-weight:700}
 <div id="vSet" class="hide">
  <div class="grid" id="setGrid"></div>
  <div class="card">
-  <div class="mu" style="font-size:12px" id="sOk">บันทึกอัตโนมัติทุกครั้งที่แก้ไข</div>
-  <div class="mu" style="font-size:12px;margin-top:6px">• 2 หลัก บน = 2 หลักท้ายของเลข 3 หลักอัตโนมัติ (แก้เองไม่ได้) &nbsp;• เลขรางวัลใช้ชุดเดียวกันทั้ง Thai และ Korea (ต่างกันที่ Rate: Thai = บาท, Korea = วอน) &nbsp;• Rate = เงินที่จ่ายต่อ 1 หน่วยที่ซื้อ (รวมเงินต้น) &nbsp;• ตั๋ว 3 หลักถูกรางวัลเฉพาะประเภทบน &nbsp;• กำไร/ขาดทุน = ยอดขาย − เงินจ่ายรางวัล (มุมมองผู้จัด) &nbsp;• ถ้ายังไม่ตั้งเลขรางวัลของตลาดนั้น ตั๋วจะถูกนับเป็น "รอผล"</div>
+  <div class="mu hint" id="sOk" role="status" aria-live="polite">บันทึกอัตโนมัติทุกครั้งที่แก้ไข</div>
+  <h3>วิธีคิดและข้อควรรู้</h3>
+  <ul class="notes">
+   <li>2 หลัก บน = 2 หลักท้ายของเลข 3 หลักอัตโนมัติ (แก้เองไม่ได้)</li>
+   <li>เลขรางวัลใช้ชุดเดียวกันทั้ง Thai และ Korea (ต่างกันที่ Rate: Thai = บาท, Korea = วอน)</li>
+   <li>Rate = เงินที่จ่ายต่อ 1 หน่วยที่ซื้อ (รวมเงินต้น)</li>
+   <li>ตั๋ว 3 หลักถูกรางวัลเฉพาะประเภทบน</li>
+   <li>กำไร/ขาดทุน = ยอดขาย − เงินจ่ายรางวัล (มุมมองผู้จัด)</li>
+   <li>ถ้ายังไม่ตั้งเลขรางวัลของตลาดนั้น ตั๋วจะถูกนับเป็น "รอผล"</li>
+  </ul>
  </div>
 </div>
 
@@ -160,7 +286,7 @@ function setMk(m){S.mk=m;$('#mkTg').checked=m==='korea';save();render()}
 function render(){
   $('#cDraft').classList.toggle('hide',!D);
   if(D){$('#dNo').textContent=D.no;$('#dMk').innerHTML=`· ตั๋วที่เพิ่มต่อไป: ${tag(S.mk||'thai')} (${UN[S.mk||'thai']})${D.edit?' · กำลังแก้ไข':''}`;
-    $('#dRows').innerHTML=D.items.map((i,x)=>`<tr><td>${tag(i.market)}</td><td>${tag(i.type)}</td><td><b>${i.num}</b></td><td class="r">${fmt(i.amt)}</td><td><button class="g" onclick="del(${x})">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">ยังไม่มีตั๋ว</td></tr>';
+    $('#dRows').innerHTML=D.items.map((i,x)=>`<tr><td>${tag(i.market)}</td><td>${tag(i.type)}</td><td><b>${i.num}</b></td><td class="r">${fmt(i.amt)}</td><td><button class="g" onclick="del(${x})" aria-label="ลบรายการนี้" title="ลบรายการนี้">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">ยังไม่มีตั๋ว</td></tr>';
     $('#dTot').innerHTML=moneyRow(D.items);$('#bSubmit').disabled=!D.items.length;$('#bSubmit').textContent=D.edit?'บันทึกการแก้ไข':'บันทึกส่งตั๋ว';$('#bDel').classList.toggle('hide',!D.edit);$('#bDel').textContent='ลบ list นี้';$('#bDel')._c=0}
   $('#bNew').disabled=!!D;
   $('#oRows').innerHTML=S.orders.slice().reverse().map(o=>`<tr><td>${o.no}</td><td>${mkTags(o.items)}</td><td class="r">${o.items.length}</td><td class="r">${moneyRow(o.items)}</td><td><button class="g" ${D?'disabled':''} onclick="edit('${o.no}')">แก้ไข</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">ยังไม่มี</td></tr>';
@@ -190,21 +316,21 @@ $('#bSubmit').onclick=async()=>{const b=$('#bSubmit');b.disabled=true;
   catch(e){b.disabled=false;if(e.message!=='401')alert('บันทึกไม่สำเร็จ: '+e.message)}};
 document.querySelectorAll('input[name=fl]').forEach(r=>r.onchange=render);
 $('#tEntry').onclick=()=>tab('entry');$('#tSet').onclick=()=>tab('set');$('#tRep').onclick=()=>tab('rep');
-function tab(v){[['entry','#vEntry','#tEntry'],['set','#vSet','#tSet'],['rep','#vRep','#tRep']].forEach(([k,a,b])=>{$(a).classList.toggle('hide',k!==v);$(b).classList.toggle('on',k===v)});if(v==='rep')report();if(v==='set')setView()}
+function tab(v){[['entry','#vEntry','#tEntry'],['set','#vSet','#tSet'],['rep','#vRep','#tRep']].forEach(([k,a,b])=>{$(a).classList.toggle('hide',k!==v);$(b).classList.toggle('on',k===v);$(b).setAttribute('aria-pressed',k===v)});if(v==='rep')report();if(v==='set')setView()}
 
 /* ---------- ตั้งค่า ---------- */
 function setView(){
   const c=C(),rc=m=>{const u=UN[m];return `<div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center"><span>Rate ${MKN[m]}</span>${tag(m)}</h2>
     <h3>จ่ายรางวัล (${u} ต่อ 1 ${u})</h3>
     <div class="row">
-     <div class="f"><label>รางวัล 3 หลัก (${u})</label><input type="number" min="0" step="any" data-m="${m}" data-k="r3" value="${c[m].r3}"></div>
-     <div class="f"><label>รางวัล บน, ล่าง 2 หลัก (${u})</label><input type="number" min="0" step="any" data-m="${m}" data-k="r2" value="${c[m].r2}"></div>
+     <div class="f"><label for="rt_${m}_r3">รางวัล 3 หลัก (${u})</label><input id="rt_${m}_r3" inputmode="decimal" type="number" min="0" step="any" data-m="${m}" data-k="r3" value="${c[m].r3}"></div>
+     <div class="f"><label for="rt_${m}_r2">รางวัล บน, ล่าง 2 หลัก (${u})</label><input id="rt_${m}_r2" inputmode="decimal" type="number" min="0" step="any" data-m="${m}" data-k="r2" value="${c[m].r2}"></div>
     </div></div>`};
-  $('#setGrid').innerHTML=`<div class="card" style="grid-column:1/-1"><h2>🎯 เลขที่ถูกรางวัล <span class="mu" style="font-weight:400;font-size:12px">(ใช้ชุดเดียวกันทั้ง Thai และ Korea)</span></h2>
+  $('#setGrid').innerHTML=`<div class="card" style="grid-column:1/-1"><h2>🎯 เลขที่ถูกรางวัล <span class="mu hh">(ใช้ชุดเดียวกันทั้ง Thai และ Korea)</span></h2>
     <div class="row">
-     <div class="f"><label>3 หลัก (บน)</label><input class="wn" data-k="w3" inputmode="numeric" maxlength="3" placeholder="000" value="${c.w3}"></div>
-     <div class="f"><label>2 หลัก บน <span class="mu">🔒 อัตโนมัติจาก 2 หลักท้ายของ 3 หลัก</span></label><input class="wn ro" data-k="wu" id="wuIn" readonly tabindex="-1" placeholder="00" value="${WU(c)}"></div>
-     <div class="f"><label>2 หลัก ล่าง</label><input class="wn" data-k="wd" inputmode="numeric" maxlength="2" placeholder="00" value="${c.wd}"></div>
+     <div class="f"><label for="w3In">3 หลัก (บน)</label><input class="wn" id="w3In" data-k="w3" inputmode="numeric" maxlength="3" placeholder="000" value="${c.w3}"></div>
+     <div class="f"><label for="wuIn">2 หลัก บน <span class="mu">🔒 อัตโนมัติจาก 2 หลักท้ายของ 3 หลัก</span></label><input class="wn ro" data-k="wu" id="wuIn" readonly tabindex="-1" placeholder="00" value="${WU(c)}"></div>
+     <div class="f"><label for="wdIn">2 หลัก ล่าง</label><input class="wn" id="wdIn" data-k="wd" inputmode="numeric" maxlength="2" placeholder="00" value="${c.wd}"></div>
     </div><div class="row" style="margin-top:10px"><button class="g" onclick="clrW()">ล้างเลขรางวัล</button></div></div>`+rc('thai')+rc('korea')}
 const WU=c=>String(c.w3||'').length===3?c.w3.slice(1):''; // 2 หลัก บน = 2 หลักท้ายของ 3 หลัก
 function clrW(){const c=C();c.w3=c.wu=c.wd='';saveCfgSoon();setView()}
@@ -220,7 +346,7 @@ function calc(a){const w=a.filter(i=>i.set&&i.win),l=a.filter(i=>i.set&&!i.win),
   return{n:a.length,nw:w.length,nl:l.length,np:p.length,sw,sl,sp:sum(p),pay,base:sw+sl,pnl:sw+sl-pay}}
 const sg=n=>(n>0?'+':'')+fmt(n),cl=n=>n>=0?'ok':'bad',pc=r=>r.base?`${r.pnl>=0?'+':''}${(r.pnl/r.base*100).toFixed(1)}%`:'–';
 const MKS=['thai','korea'];
-function moneyRow(a){const p=MKS.filter(m=>a.some(i=>i.market===m)).map(m=>`${fmt(sum(a.filter(i=>i.market===m)))} ${UN[m]}`);return `<span class="mrow">${p.length?p.join('<i>|</i>'):'0'}</span>`}
+function moneyRow(a){const p=MKS.filter(m=>a.some(i=>i.market===m)).map(m=>`<span>${fmt(sum(a.filter(i=>i.market===m)))} ${UN[m]}</span>`);return `<span class="mrow">${p.length?p.join('<i>|</i>'):'0'}</span>`}
 const mkTags=a=>MKS.filter(m=>a.some(i=>i.market===m)).map(tag).join(' ');
 
 function report(){
@@ -234,7 +360,7 @@ function report(){
     if(!a.length)return `<div class="card"><h2>${tag(m)} ผลรางวัล · กำไร/ขาดทุน (${u})</h2><div class="mu">ยังไม่มีตั๋ว</div></div>`;
     return `<div class="card"><h2>${tag(m)} ผลรางวัล · กำไร/ขาดทุน (${u})</h2>
     <div class="kpi"><div>ตั๋วถูกรางวัล<b class="ok">${T.nw}</b></div><div>ตั๋วไม่ถูกรางวัล<b>${T.nl}</b></div><div>ยอดซื้อที่ถูก<b>${fmt(T.sw)}</b></div><div>ยอดซื้อที่ไม่ถูก<b>${fmt(T.sl)}</b></div><div class="pay">จ่ายรางวัล (${u})<b>${fmt(T.pay)} ${u}</b></div><div>${T.pnl>=0?'กำไร':'ขาดทุน'}<b class="${cl(T.pnl)}">${T.base?sg(T.pnl):'–'}</b></div><div>% ${T.pnl>=0?'กำไร':'ขาดทุน'}<b class="${cl(T.pnl)}">${pc(T)}</b></div></div>
-    ${T.np?`<div class="mu" style="font-size:12px">รอผล ${T.np} ใบ (ยอด ${fmt(T.sp)} ${u})</div>`:''}</div>`}).join('')+'</div>';
+    ${T.np?`<div class="mu hint">รอผล ${T.np} ใบ (ยอด ${fmt(T.sp)} ${u})</div>`:''}</div>`}).join('')+'</div>';
   // ตารางรายละเอียด
   let rows='';
   MKS.forEach(m=>{const am=all.filter(i=>i.market===m);if(!am.length)return;
@@ -243,13 +369,13 @@ function report(){
       rows+=`<tr><td>${tag(m)}</td><td>${lb} ${tag(ty)}</td><td>${set?`<b>${wn}</b>`:'<span class="mu">รอผล</span>'}</td><td class="r">${+(L===3?c[m].r3:c[m].r2)||0}</td><td class="r">${r.n}</td><td class="r ok">${r.nw}</td><td class="r">${r.nl}${r.np?` <span class="mu">(+${r.np} รอผล)</span>`:''}</td><td class="r">${fmt(r.sw)}</td><td class="r">${fmt(r.sl)}</td><td class="r po">${fmt(r.pay)}</td><td class="r ${cl(r.pnl)}">${r.base?sg(r.pnl):'–'}</td><td class="r ${cl(r.pnl)}">${pc(r)}</td></tr>`});
     const T=calc(am);
     rows+=`<tr class="tot"><td colspan="4">รวม ${MKN[m]} (${UN[m]})</td><td class="r">${T.n}</td><td class="r ok">${T.nw}</td><td class="r">${T.nl}${T.np?` <span class="mu">(+${T.np} รอผล)</span>`:''}</td><td class="r">${fmt(T.sw)}</td><td class="r">${fmt(T.sl)}</td><td class="r po">${fmt(T.pay)}</td><td class="r ${cl(T.pnl)}">${T.base?sg(T.pnl):'–'}</td><td class="r ${cl(T.pnl)}">${pc(T)}</td></tr>`});
-  h+=`<div class="card"><h2>รายละเอียดผลรางวัล <span class="mu" style="font-weight:400;font-size:12px">(คำนวณจากเลขรางวัลและ Rate ในหน้าตั้งค่า)</span></h2>
+  h+=`<div class="card"><h2>รายละเอียดผลรางวัล <span class="mu hh">(คำนวณจากเลขรางวัลและ Rate ในหน้าตั้งค่า)</span></h2>
   <div class="sc"><table><thead><tr><th>ตลาด</th><th>ประเภท</th><th>เลขรางวัล</th><th class="r">Rate</th><th class="r">ตั๋ว</th><th class="r">ถูก</th><th class="r">ไม่ถูก</th><th class="r">ยอดซื้อที่ถูก</th><th class="r">ยอดซื้อที่ไม่ถูก</th><th class="r">จ่ายรางวัล</th><th class="r">กำไร/ขาดทุน</th><th class="r">%</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="mu" style="font-size:12px;margin-top:8px">กำไร/ขาดทุน = (ยอดซื้อที่ถูก + ยอดซื้อที่ไม่ถูก) − จ่ายรางวัล · % = กำไร/ขาดทุน ÷ ยอดขายที่ประกาศผลแล้ว · Thai = บาท, Korea = วอน (ไม่รวมสกุลเงินเข้าด้วยกัน)</div></div>`;
+  <div class="mu hint" style="margin-top:.6rem">กำไร/ขาดทุน = (ยอดซื้อที่ถูก + ยอดซื้อที่ไม่ถูก) − จ่ายรางวัล · % = กำไร/ขาดทุน ÷ ยอดขายที่ประกาศผลแล้ว · Thai = บาท, Korea = วอน (ไม่รวมสกุลเงินเข้าด้วยกัน)</div></div>`;
   // ตั๋วที่ถูกรางวัล แยก Thai / Korea พร้อมสรุปยอด
   const W=all.filter(i=>i.win).sort((a,b)=>b.amt*b.rate-a.amt*a.rate);
   h+='<div class="grid">'+MKS.map(m=>{const a=W.filter(i=>i.market===m),u=UN[m],bs=sum(a),py=a.reduce((x,i)=>x+i.amt*i.rate,0);
-    return `<div class="card"><h2>🏆 ตั๋วที่ถูกรางวัล ${tag(m)} <span class="mu" style="font-weight:400;font-size:12px">(${a.length} ใบ)</span></h2>
+    return `<div class="card"><h2>🏆 ตั๋วที่ถูกรางวัล ${tag(m)} <span class="mu hh">(${a.length} ใบ)</span></h2>
     <div class="sc"><table><thead><tr><th>List</th><th>ประเภท</th><th>เลข</th><th class="r">ยอดซื้อ</th><th class="r">Rate</th><th class="r">จ่าย</th></tr></thead><tbody>${a.map(i=>`<tr><td>${i.no}</td><td>${tag(i.type)}</td><td><b>${i.num}</b></td><td class="r">${fmt(i.amt)}</td><td class="r">${i.rate}</td><td class="r po">${fmt(i.amt*i.rate)}</td></tr>`).join('')||'<tr><td colspan=6 class="mu">ไม่มีตั๋วถูกรางวัล</td></tr>'}${a.length?`<tr class="tot"><td colspan="3">รวม (${u})</td><td class="r">${fmt(bs)}</td><td></td><td class="r po">${fmt(py)} ${u}</td></tr>`:''}</tbody></table></div></div>`}).join('')+'</div>';
   h+='<div class="grid">';
   ['upper','down'].forEach(t=>{
@@ -264,19 +390,20 @@ function report(){
   const tt=MKS.map(m=>{const a=all.filter(i=>i.market===m);return a.length?`<tr><td colspan=2><b>รวม ${MKN[m]}</b></td><td class="r"><b>${a.length}</b></td><td class="r"><b>${fmt(sum(a))} ${UN[m]}</b></td></tr>`:''}).join('');
   h+=`<div class="card"><h2>สรุปรายการสั่งซื้อ</h2><div class="sc"><table><thead><tr><th>List</th><th>ตลาด</th><th class="r">ตั๋ว</th><th class="r">ยอด</th></tr></thead><tbody>${ls}${tt}</tbody></table></div><div class="row" style="margin-top:10px"><button class="x" id="bReset">ล้างข้อมูลทั้งหมด</button></div></div>`;
   $('#vRep').innerHTML=h;if($('#bGoSet'))$('#bGoSet').onclick=()=>tab('set');
-  let k=0;$('#bReset').onclick=async function(){if(!k){k=1;this.textContent='กดอีกครั้งเพื่อยืนยัน';return}try{await api('/orders',{method:'DELETE'});D=null;await load();render();report()}catch(e){if(e.message!=='401')alert('ล้างข้อมูลไม่สำเร็จ: '+e.message)}}
+  $('#bReset').onclick=function(){Swal.fire({title:'คุณมั่นใจใช่ไหม?',text:"คุณต้องการล้างข้อมูลทั้งหมดใช่ไหม..!",icon:'warning',showCancelButton:true,confirmButtonColor:'#3085d6',cancelButtonColor:'#d33',confirmButtonText:'ใช่, ล้างข้อมูล !'}).then(async function(r){if(!r.isConfirmed)return;try{await api('/orders',{method:'DELETE'});D=null;await load();render();report();Swal.fire('Deleted!','Your file has been deleted.','success')}catch(e){if(e.message!=='401')Swal.fire('Error','ล้างข้อมูลไม่สำเร็จ: '+e.message,'error')}})}
 }
 /* ---------- LOGIN (ตรวจสอบที่เซิร์ฟเวอร์ + ฐานข้อมูล) ---------- */
-function gate(ok){$('#login').classList.toggle('hide',ok);$('#app').classList.toggle('hide',!ok);if(ok)render();else{$('#lgP').value='';$('#lgU').focus()}}
-async function enter(){try{await load();gate(true)}catch(e){if(e.message!=='401'){sessionStorage.removeItem(TOK);gate(false);$('#lgE').textContent='เชื่อมต่อฐานข้อมูลไม่ได้: '+e.message}}}
-async function doLogin(){const u=$('#lgU').value.trim(),p=$('#lgP').value;$('#lgB').disabled=true;
-  try{const j=await api('/login',{method:'POST',body:{username:u,password:p}});sessionStorage.setItem(TOK,j.token);$('#lgE').textContent='';await enter()}
-  catch(e){$('#lgE').textContent=e.message;$('#lgP').value='';$('#lgP').focus()}
-  $('#lgB').disabled=false}
-$('#lgB').onclick=doLogin;
-$('#lgU').onkeydown=e=>{if(e.key==='Enter')$('#lgP').focus()};
-$('#lgP').onkeydown=e=>{if(e.key==='Enter')doLogin()};
-$('#bOut').onclick=()=>{sessionStorage.removeItem(TOK);S.orders=[];S.cfg=null;D=null;$('#lgU').value='';gate(false)};
+function gate(ok){if(!ok){location.replace('login.html');return}$('#app').classList.remove('hide');render()}
+async function enter(){try{await load();gate(true)}catch(e){if(e.message!=='401'){sessionStorage.removeItem(TOK);sessionStorage.setItem('t001_err','เชื่อมต่อฐานข้อมูลไม่ได้: '+e.message);gate(false)}}}
+$('#bOut').onclick=()=>{sessionStorage.removeItem(TOK);gate(false)};
+/* ---------- โหมดสว่าง/มืด (จำค่าไว้ในเครื่อง) ---------- */
+const RT=document.documentElement;
+const isDark=()=>RT.dataset.theme?RT.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function paintPrefs(){$('#bTheme').textContent=isDark()?'☀️ โหมดสว่าง':'🌙 โหมดมืด'}
+$('#bTheme').onclick=()=>{const v=isDark()?'light':'dark';RT.dataset.theme=v;keep('t001_theme',v);paintPrefs()};
+matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paintPrefs);
+paintPrefs();
 $('#mkTg').checked=S.mk==='korea';
 if(sessionStorage.getItem(TOK))enter();else gate(false);
 </script>

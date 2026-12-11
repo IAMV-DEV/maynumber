@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เข้าสู่ระบบ · HAPPY-NUM</title>
+<meta name="theme-color" content="#1a1512">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem("t001_theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}</script>
+<style>
+/* ===== สี: ลดแสงจ้า, ตัวอักษรเข้มพอ (คอนทราสต์ ≥ 4.5:1) ===== */
+:root{
+--bg:#f2ede6;--card:#fdfaf6;--in:#f8f3ec;--tx:#231a14;--mu:#65564b;--bd:#ddd0c1;--ib:#8f7e6c;
+--pr:#b94a18;--ph:#a03f12;--hd:#1a1512;--gt:#8a4f14;--ok:#16704f;--bad:#c42b27;--dg:#b8302b;--dgh:#9c2622;
+--up:#9cc0d6;--dn:#f2c76e;--th:#e8906a;--kr:#9aa9dc;--fc:#1d5fd1;--hv:rgba(185,74,24,.07);
+--paybg:linear-gradient(135deg,#fff2b3,#f0d08e);--paybd:#cfae55;--paytx:#2b1400;--sh:0 1px 3px rgba(60,40,20,.08);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110f;--card:#1f1b18;--in:#171311;--tx:#ece4da;--mu:#b7a99b;--bd:#37302a;--ib:#7d6f61;
+--pr:#bf5420;--ph:#d0612b;--hd:#0f0c0a;--gt:#f0dc7c;--ok:#55cfa0;--bad:#ff8a82;--dg:#bd3a34;--dgh:#d24a43;
+--up:#7fa5bd;--dn:#dcae55;--th:#d98259;--kr:#8b9bd0;--fc:#8ab6ff;--hv:rgba(255,255,255,.06);
+--paybg:linear-gradient(135deg,#34290f,#2a2110);--paybd:#8a6d2a;--paytx:#f5e27a;--sh:none;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#14110f;--card:#1f1b18;--in:#171311;--tx:#ece4da;--mu:#b7a99b;--bd:#37302a;--ib:#7d6f61;
+--pr:#bf5420;--ph:#d0612b;--hd:#0f0c0a;--gt:#f0dc7c;--ok:#55cfa0;--bad:#ff8a82;--dg:#bd3a34;--dgh:#d24a43;
+--up:#7fa5bd;--dn:#dcae55;--th:#d98259;--kr:#8b9bd0;--fc:#8ab6ff;--hv:rgba(255,255,255,.06);
+--paybg:linear-gradient(135deg,#34290f,#2a2110);--paybd:#8a6d2a;--paytx:#f5e27a;--sh:none;color-scheme:dark;}
+
+/* ===== ตัวอักษร: ฐาน 16px ปรับขยายได้จากปุ่ม A+ / A− (ใช้หน่วย rem ทั้งหมด) ===== */
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%;scroll-padding-top:5.5rem}
+html,body{margin:0}
+body{margin:0 auto;max-width:75rem;padding:.75rem;background:var(--bg);color:var(--tx);font:1rem/1.65 "IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.4}
+h2{font-size:1.2rem;font-weight:600;margin:0 0 .85rem}
+h3{font-size:1rem;font-weight:600;margin:1rem 0 .5rem;color:var(--mu)}
+.hh{display:inline-block;font-weight:400;font-size:.9rem}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{font-size:.9375rem;line-height:1.6}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+
+/* ===== โครงหน้า ===== */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid>*{min-width:0}
+@media(max-width:56rem){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+.f{flex:1;min-width:7rem}
+.foot{margin-top:1rem;justify-content:space-between;align-items:center}.foot>b{font-size:1.25rem}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* ===== ฟอร์ม ===== */
+label{display:block;font-size:.9375rem;font-weight:500;margin-bottom:.3rem}
+label .mu{display:block;font-weight:400;font-size:.875rem}
+input,select{width:100%;min-height:3rem;background:var(--in);color:var(--tx);border:1.5px solid var(--ib);border-radius:10px;padding:.55rem .8rem;font:inherit}
+input:focus,select:focus{border-color:var(--fc)}
+::placeholder{color:var(--mu);opacity:.7}
+.big{font-size:2rem;text-align:center;padding:.4rem .75rem;font-weight:700;border-width:2px;min-height:4rem}
+.entry .f:first-child{flex:1 1 8rem}.entry .f:nth-child(2){flex:2 1 10rem}
+#bAdd{min-height:4rem;padding:.5rem 1.6rem;font-size:1.25rem}
+.wn{font-size:1.75rem;text-align:center;font-weight:700;letter-spacing:.3em;text-indent:.3em;padding:.5rem;min-height:4rem}
+input.ro{background:transparent;border-style:dashed;color:var(--mu);cursor:not-allowed}
+#cDraft{border:2px solid var(--pr)}
+
+/* ===== ปุ่ม (พื้นที่แตะ ≥ 48px) ===== */
+button{font:inherit;font-weight:600;line-height:1.3;min-height:3rem;padding:.55rem 1.1rem;border:1.5px solid transparent;border-radius:10px;background:var(--pr);color:#fff;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--ph)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.g{background:transparent;color:var(--tx);border-color:var(--ib)}
+button.g:hover:not(:disabled){background:var(--hv)}
+button.x{background:var(--dg);color:#fff}button.x:hover:not(:disabled){background:var(--dgh)}
+td button{min-height:2.5rem;padding:.2rem .9rem}
+
+/* ===== แท็บ (ติดด้านบนเวลาเลื่อน) ===== */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:.4rem 0 .6rem;margin-bottom:.4rem}
+.tabs button{background:var(--card);color:var(--tx);border:1.5px solid var(--ib);border-radius:12px;min-height:3.25rem;padding:.35rem .4rem;font-size:1rem}
+.tabs button:hover:not(:disabled){background:var(--hv)}
+.tabs button.on,.tabs button.on:hover:not(:disabled){background:var(--pr);color:#fff;border-color:var(--pr)}
+.tabs button span{display:block;font-size:1.25rem;line-height:1.25}
+@media(min-width:40.01rem){.tabs button span{display:inline;margin-right:.4rem;font-size:1.1rem}}
+
+/* ===== หัวเว็บ ===== */
+.top{position:relative;background:linear-gradient(var(--hd),var(--hd)) padding-box,linear-gradient(135deg,#c8582b 0%,#967253 35%,#fff79c 60%,#c8582b 100%) border-box;border:2px solid transparent;color:#fff;border-radius:16px;margin-bottom:.5rem;padding:.7rem 1rem}
+.top.app{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.75rem;min-width:0}
+.logo{flex:none;width:2.75rem;height:2.75rem;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(200,88,43,.75);display:grid;place-items:center;font-size:1.5rem}
+.top h1{margin:0;font-size:1.35rem;font-weight:700;letter-spacing:.02em;color:#fff}
+.top .sub{color:#ead6c4;font-size:.9rem;line-height:1.45;margin-top:.1rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.tools button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4);min-height:2.5rem;padding:.25rem .8rem;font-size:.9375rem;font-weight:500}
+.tools button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.lg{max-width:24rem;margin:6vh auto 0}
+.lg .top{text-align:center;padding:1.25rem 1rem;margin-bottom:1rem}
+.lg .logo{width:4rem;height:4rem;margin:0 auto .5rem;font-size:2.25rem}
+.lg .top h1{font-size:1.6rem}
+.lg .card{padding:1.25rem}
+.lg input{font-size:1.125rem;margin-bottom:.75rem}
+.lg .err{color:var(--bad);min-height:1.5rem;font-size:.9375rem;font-weight:500;margin-bottom:.5rem}
+
+/* ===== ตาราง ===== */
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.6rem .75rem;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{font-size:.875rem;font-weight:600;line-height:1.35;color:var(--mu);border-bottom:2px solid var(--bd);white-space:normal;vertical-align:bottom}
+tbody tr:hover{background:var(--hv)}
+td.r,th.r{text-align:right}
+td b{font-size:1.0625rem}
+tr.tot td{border-top:2px solid var(--bd);font-weight:700}
+@media(min-width:56.01rem){.sc.tall{max-height:70vh;overflow:auto}.sc.tall th{position:sticky;top:0;background:var(--card);z-index:1}}
+.tag{display:inline-block;padding:0 .65rem;border-radius:99px;font-size:.875rem;line-height:1.6;font-weight:600;color:#00262a}
+.upper{background:var(--up)}.down{background:var(--dn)}.thai{background:var(--th)}.korea{background:var(--kr)}
+.bar{height:.6rem;border-radius:.3rem;background:var(--pr);min-width:2px}
+.mrow{display:inline-flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}.mrow i{font-style:normal;color:var(--gt);font-weight:700}
+td .mrow{flex-direction:column;gap:0;align-items:flex-start}td.r .mrow{align-items:flex-end}td .mrow i{display:none}
+.po{color:var(--gt);font-weight:700}tr.tot td.po{font-size:1.0625rem}
+
+/* ===== ตัวเลขสรุป ===== */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:1rem}
+.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.7rem .85rem;font-size:.9375rem;color:var(--mu)}
+.card .kpi div{background:var(--bg)}
+.kpi b{display:block;font-size:1.4rem;line-height:1.4;font-weight:700;color:var(--tx)}
+.kpi b.ok{color:var(--ok)}.kpi b.bad{color:var(--bad)}
+.kpi div.pay{grid-column:1/-1;background:var(--paybg);border-color:var(--paybd);color:var(--paytx);font-weight:600}
+.kpi div.pay b{font-size:1.75rem;color:var(--paytx)}
+.warn{background:rgba(240,195,106,.16);border:1.5px solid var(--dn);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;display:flex;gap:.75rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.notes{margin:.25rem 0 0;padding-left:1.3rem;color:var(--mu);font-size:.9375rem;max-width:60rem}.notes li{margin:.35rem 0}
+
+/* ===== ปุ่มเลือก (บน/ล่าง, ตัวกรอง) — มีเครื่องหมาย ✓ ไม่พึ่งสีอย่างเดียว ===== */
+.seg{display:flex;gap:.5rem}
+.seg label{flex:1;margin:0;position:relative;font-size:inherit;font-weight:600}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:3.25rem;padding:.4rem;border:2px solid var(--ib);border-radius:12px;background:var(--in);cursor:pointer;font-weight:600;font-size:1.125rem;text-align:center}
+.seg input[value=upper]+span{box-shadow:inset 0 -5px 0 var(--up)}
+.seg input[value=down]+span{box-shadow:inset 0 -5px 0 var(--dn)}
+.seg input:checked+span{background:var(--pr);color:#fff;border-color:var(--tx);box-shadow:none}
+.seg input[value=upper]:checked+span{background:var(--up);color:#00262a}
+.seg input[value=down]:checked+span{background:var(--dn);color:#00262a}
+.seg:not(.sm) input:checked+span::before{content:"✓"}
+.seg input:focus-visible+span{outline:3px solid var(--fc);outline-offset:2px}
+.seg input:disabled+span{opacity:.35;cursor:not-allowed}
+.seg.sm span{min-height:2.5rem;padding:.2rem .4rem;font-size:.95rem;border-width:1.5px}
+
+/* ===== สวิตช์ Thai / Korea ===== */
+.sw{display:block;position:relative;cursor:pointer;user-select:none;margin:0}
+.sw input{position:absolute;opacity:0;width:0;height:0;min-height:0;padding:0;border:0}
+.sw-t{display:flex;position:relative;height:3.75rem;border-radius:999px;background:var(--in);border:2px solid var(--ib);overflow:hidden}
+.sw-t b{flex:1;display:grid;place-items:center;font-size:1.25rem;position:relative;z-index:1;color:var(--mu);transition:color .2s}
+.sw-k{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--th);transition:transform .25s,background .25s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sw input:checked+.sw-t .sw-k{transform:translateX(100%);background:var(--kr)}
+.sw input:not(:checked)+.sw-t b:first-of-type,.sw input:checked+.sw-t b:nth-of-type(2){color:#00262a}
+.sw input:focus-visible+.sw-t{outline:3px solid var(--fc);outline-offset:2px}
+
+
+.mkrow{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.mkrow .sw{flex:1 1 14rem}.mkrow #bNew{flex:1 1 12rem;min-height:3.75rem;font-size:1.125rem}
+.tyhead{display:flex;align-items:baseline;gap:.75rem;min-height:1.6rem;margin-bottom:.3rem}.tyhead label{margin:0}.tyhead .hint{margin:0}
+/* จอคอมพิวเตอร์: ให้การ์ดบันทึกตั๋วอยู่ในหน้าจอเดียว พร้อมคีย์เลขได้ทันที ไม่ต้องเลื่อน */
+@media(min-width:56.01rem){
+ body{padding:.5rem .75rem}
+ .top{padding:.4rem .9rem;margin-bottom:.25rem}.top .logo{width:2.25rem;height:2.25rem;font-size:1.2rem}.top h1{font-size:1.2rem}.top .sub{margin-top:0}
+ .tools button{min-height:2.25rem}
+ .tabs{padding:.25rem 0 .4rem;margin-bottom:.2rem}.tabs button{min-height:2.6rem}
+ .grid{gap:.75rem}.card{padding:.8rem 1rem;margin-bottom:.75rem}
+ h2{margin-bottom:.5rem}
+ #vEntry .mkrow #bNew,#vEntry .sw-t{min-height:0}.sw-t{height:3.25rem}.mkrow #bNew{min-height:3.25rem}
+ #vEntry .seg span{min-height:2.75rem}
+ #vEntry .big{min-height:3.5rem}#bAdd{min-height:3.5rem}
+ #dRows{}
+ #cDraft .sc{max-height:calc(100vh - 31rem);min-height:6rem;overflow:auto}
+ #cDraft .sc th{position:sticky;top:0;background:var(--card);z-index:1}
+ .sc.tall{max-height:calc(100vh - 17rem)}
+}
+/* ===== จอเล็ก ===== */
+@media(max-width:40rem){
+ body{padding:.5rem}.card{padding:.9rem}
+ .top.app .sub{display:none}
+ .entry #bAdd{flex:1 1 100%}
+ .big{font-size:1.75rem}
+ th,td{padding:.55rem .4rem}
+ #oRows td,#dRows td{white-space:normal}
+ td button{padding:.2rem .6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="login" class="lg">
+ <div class="top"><div class="logo">🎲</div><h1>NUMBER HAPPY</h1><div class="sub">เข้าสู่ระบบ</div></div>
+ <div class="card">
+  <label for="lgU">User</label><input id="lgU" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="user">
+  <label for="lgP">Password</label><input id="lgP" type="password" autocomplete="current-password" placeholder="password">
+  <div class="err" id="lgE" role="alert"></div>
+  <button id="lgB" style="width:100%;font-size:1.125rem">เข้าสู่ระบบ</button>
+ </div>
+</div>
+<script>
+const $=s=>document.querySelector(s),TOK='t001_token',API_BASE=window.API_BASE||'';
+if(sessionStorage.getItem(TOK))location.replace('index.html');
+try{const m=sessionStorage.getItem('t001_err');if(m){$('#lgE').textContent=m;sessionStorage.removeItem('t001_err')}}catch(e){}
+async function doLogin(){const u=$('#lgU').value.trim(),p=$('#lgP').value;$('#lgB').disabled=true;
+  try{const r=await fetch(API_BASE+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    sessionStorage.setItem(TOK,j.token);location.replace('index.html');return}
+  catch(e){$('#lgE').textContent=e.message;$('#lgP').value='';$('#lgP').focus()}
+  $('#lgB').disabled=false}
+$('#lgB').onclick=doLogin;
+$('#lgU').onkeydown=e=>{if(e.key==='Enter')$('#lgP').focus()};
+$('#lgP').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+$('#lgU').focus();
+</script>
+</body>
+</html>
