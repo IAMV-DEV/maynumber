@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAPPY-NUM</title>
+<style>
+:root{--bg:#eef3f3;--card:#fff;--tx:#0f2a2c;--mu:#5d7476;--bd:#d5e0e0;--pr:#024950;--hd:#003135;--ok:#1b7f5c;--bad:#b4443b;--up:#87CEFA;--dn:#FFA500;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#001a1c;--card:#00282b;--tx:#e3eeee;--mu:#8fadae;--bd:#0c4146;--pr:#0f7f8a;--ok:#4fc99a;--bad:#e8786e;--up:#87CEFA;--dn:#FFA500}}
+:root[data-theme="dark"]{--bg:#001a1c;--card:#00282b;--tx:#e3eeee;--mu:#8fadae;--bd:#0c4146;--pr:#0f7f8a;--ok:#4fc99a;--bad:#e8786e;--up:#87CEFA;--dn:#FFA500}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Noto Sans Thai",sans-serif;padding:12px;max-width:1200px;margin:auto}
+h1{font-size:18px;margin:4px 0}h2{font-size:15px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+label{font-size:12px;color:var(--mu);display:block}
+input,select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:7px 9px;font:inherit;width:100%}
+.f{flex:1;min-width:90px}
+button{background:var(--pr);color:#fff;border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.x{background:var(--bad)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs button.on{background:var(--pr);color:#fff}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--mu)}td.r,th.r{text-align:right}
+.tag{padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#00262a}.upper{background:var(--up)}.down{background:var(--dn)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}
+.bar{height:8px;border-radius:4px;background:var(--pr);min-width:2px}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.seg{display:flex;gap:8px}.seg label{flex:1;margin:0;color:var(--tx);font-size:inherit}.seg input{display:none}.seg span{display:block;text-align:center;padding:12px;border:2px solid var(--bd);border-radius:10px;cursor:pointer;font-weight:600;font-size:16px}.seg input:checked+span{background:var(--pr);color:#fff;border-color:var(--pr)}.seg.sm span{padding:6px;font-size:13px;border-width:1px}
+.big{font-size:32px;text-align:center;padding:14px;font-weight:700;border-width:2px}
+#cDraft{border:2px solid var(--pr)}
+.lg{max-width:380px;margin:6vh auto 0}.lg .card{padding:18px}.lg input{font-size:18px;padding:11px 12px;margin-bottom:10px}.lg .err{color:var(--bad);min-height:20px;font-size:13px;margin-bottom:6px}
+#bOut{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:12px;padding:5px 10px}
+.top{position:relative;background:linear-gradient(135deg,var(--hd),var(--pr));color:#fff;text-align:center;padding:22px 16px;border-radius:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,49,53,.28)}
+.logo{width:64px;height:64px;margin:0 auto 8px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:36px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.top h1{margin:0;font-size:24px;letter-spacing:.3px}.top .sub{color:#bfe0e2;font-size:13px;margin-top:4px}
+.tabs{justify-content:space-between}.tabs button{padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.1)}.tabs button.on{box-shadow:0 4px 12px rgba(2,73,80,.35)}
+.seg input[value=upper]+span{border-color:var(--up)}.seg input[value=down]+span{border-color:var(--dn)}
+.seg input[value=upper]:checked+span{background:var(--up);color:#00262a}.seg input[value=down]:checked+span{background:var(--dn);color:#00262a}
+.hide{display:none}
+.seg input:disabled+span{opacity:.3;cursor:not-allowed}
+.seg.mk span{font-size:18px;padding:14px}
+.wn{font-size:24px;text-align:center;font-weight:700;letter-spacing:6px;padding:10px}
+input.ro{opacity:.7;cursor:not-allowed;background:transparent;border-style:dashed}
+h3{font-size:13px;margin:12px 0 6px;color:var(--mu)}
+.kpi b.ok,.kpi b.bad{font-weight:700}
+.warn{background:rgba(255,165,0,.14);border:1px solid var(--dn);border-radius:10px;padding:10px;margin-bottom:12px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+tr.tot td{border-top:2px solid var(--bd);font-weight:700}
+:root{--th:#FF7A93;--kr:#A78BFA}
+.thai{background:var(--th)}.korea{background:var(--kr)}
+.mrow{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:baseline}.mrow i{font-style:normal;color:#FF9F1A;font-weight:700}
+.kpi div.pay{grid-column:span 2;background:linear-gradient(135deg,#FFA733,#FF7A00);border-color:#FF7A00;color:#2b1400;font-weight:600}.kpi div.pay b{font-size:28px;color:#2b1400}
+.po{color:#FF9F1A;font-weight:700}tr.tot td.po{font-size:16px}
+.sw{display:block;position:relative;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw-t{display:flex;position:relative;height:58px;border-radius:999px;background:var(--bg);border:2px solid var(--bd);overflow:hidden}
+.sw-t b{flex:1;display:grid;place-items:center;font-size:19px;position:relative;z-index:1;color:var(--mu);transition:color .2s}
+.sw-k{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--th);transition:transform .25s,background .25s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sw input:checked+.sw-t .sw-k{transform:translateX(100%);background:var(--kr)}
+.sw input:not(:checked)+.sw-t b:first-of-type,.sw input:checked+.sw-t b:nth-of-type(2){color:#00262a}
+.sw input:focus-visible+.sw-t{outline:2px solid var(--pr);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="login" class="lg">
+ <div class="top"><div class="logo">🎲</div><h1>NUMBER HAPPY</h1><div class="sub">เข้าสู่ระบบ</div></div>
+ <div class="card">
+  <label>User</label><input id="lgU" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="user">
+  <label>Password</label><input id="lgP" type="password" autocomplete="current-password" placeholder="password">
+  <div class="err" id="lgE"></div>
+  <button id="lgB" style="width:100%;padding:12px;font-size:16px">เข้าสู่ระบบ</button>
+ </div>
+</div>
+<div id="app" class="hide">
+<div class="top"><button id="bOut">ออกจากระบบ</button><div class="logo">🎲</div><h1>NUMBER HAPPY</h1><div class="sub">ระบบบันทึกตั๋วทายตัวเลข · Dashboard · ตั้งค่ารางวัล · รายงานสรุปยอด</div></div>
+<div class="tabs"><button id="tEntry" class="on">📝บันทึกตั๋ว</button><button id="tSet">⚙️ ตั้งค่า</button><button id="tRep">📊 รายงานสรุปยอด</button></div>
+
+<div id="vEntry">
+ <div class="grid">
+  <div>
+   <div class="card">
+    <h2>1) เลือกตลาด แล้วสร้างรายการ <span class="mu" style="font-weight:400;font-size:12px">(1 รายการมีได้ทั้ง Thai และ Korea · สลับได้ตลอด)</span></h2>
+    <label class="sw"><input type="checkbox" id="mkTg" role="switch" aria-label="สลับตลาด Thai / Korea"><span class="sw-t"><b>Thai</b><b>Korea</b><i class="sw-k"></i></span></label>
+    <button id="bNew" style="width:100%;margin-top:10px">สร้างรายการ</button>
+   </div>
+   <div class="card hide" id="cDraft">
+    <h2>2) List no : <span id="dNo"></span> <span class="mu" id="dMk" style="font-weight:400;font-size:12px"></span></h2>
+    <label>ประเภท</label>
+    <div class="seg" style="margin-bottom:4px"><label><input type="radio" name="ty" value="upper" checked><span>บน</span></label><label><input type="radio" name="ty" value="down"><span>ล่าง</span></label></div>
+    <div class="mu" id="tyNote" style="font-size:12px;min-height:18px;margin-bottom:8px"></div>
+    <div class="row">
+     <div class="f"><label>เลข (2 หลัก 00–99 · 3 หลัก 000–999)</label><input class="big" id="num" inputmode="numeric" maxlength="3" placeholder="00 / 000" autocomplete="off"></div>
+     <div class="f"><label>จำนวนเงิน — กด Enter เพื่อเพิ่ม</label><input class="big" id="amt" type="number" min="1" inputmode="numeric" placeholder="0"></div>
+     <button id="bAdd" style="padding:14px 22px;font-size:18px">เพิ่ม</button>
+    </div>
+    <div class="mu" style="font-size:12px;margin-top:6px">เลข 2 หลักกด Enter เพื่อไปช่องจำนวนเงิน · เลข 3 หลักจะข้ามไปช่องจำนวนเงินเอง</div>
+    <div class="sc" style="margin-top:10px"><table><thead><tr><th>ตลาด</th><th>ประเภท</th><th>Ticket</th><th class="r">Amount</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+     <b>รวม: <span id="dTot">0</span></b>
+     <span><button class="x hide" id="bDel">ลบ list นี้</button> <button class="g" id="bCancel">ยกเลิก</button> <button id="bSubmit">บันทึกส่งตั๋ว</button></span>
+    </div>
+   </div>
+   <div class="card"><h2>รายการที่ส่งแล้ว</h2><div class="sc"><table><thead><tr><th>List</th><th>ตลาด</th><th class="r">ตั๋ว</th><th class="r">ยอดรวม</th><th></th></tr></thead><tbody id="oRows"></tbody></table></div></div>
+  </div>
+  <div class="card">
+   <h2>📊ยอดรวมต่อเลข (มาก → น้อย)</h2>
+   <div class="seg sm" style="margin-bottom:6px"><label><input type="radio" name="fl" value="" checked><span>ทั้งหมด</span></label><label><input type="radio" name="fl" value="3"><span>3 หลัก</span></label><label><input type="radio" name="fl" value="upper"><span>บน</span></label><label><input type="radio" name="fl" value="down"><span>ล่าง</span></label></div>
+   <div class="mu" style="margin-bottom:8px;font-size:12px">รวม list ที่ส่งแล้ว + list ที่กำลังบันทึก</div>
+   <div class="sc"><table><thead><tr><th>#</th><th>ประเภท</th><th>เลข</th><th class="r">ราคารวม</th><th class="r">%</th><th></th></tr></thead><tbody id="dash"></tbody></table></div>
+  </div>
+ </div>
+</div>
+
+<div id="vSet" class="hide">
+ <div class="grid" id="setGrid"></div>
+ <div class="card">
+  <div class="mu" style="font-size:12px" id="sOk">บันทึกอัตโนมัติทุกครั้งที่แก้ไข</div>
+  <div class="mu" style="font-size:12px;margin-top:6px">• 2 หลัก บน = 2 หลักท้ายของเลข 3 หลักอัตโนมัติ (แก้เองไม่ได้) &nbsp;• เลขรางวัลใช้ชุดเดียวกันทั้ง Thai และ Korea (ต่างกันที่ Rate: Thai = บาท, Korea = วอน) &nbsp;• Rate = เงินที่จ่ายต่อ 1 หน่วยที่ซื้อ (รวมเงินต้น) &nbsp;• ตั๋ว 3 หลักถูกรางวัลเฉพาะประเภทบน &nbsp;• กำไร/ขาดทุน = ยอดขาย − เงินจ่ายรางวัล (มุมมองผู้จัด) &nbsp;• ถ้ายังไม่ตั้งเลขรางวัลของตลาดนั้น ตั๋วจะถูกนับเป็น "รอผล"</div>
+ </div>
+</div>
+
+<div id="vRep" class="hide"></div>
+
+</div>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('th-TH',{maximumFractionDigits:2});
+let S={orders:[],seq:1,cfg:null},D=null,UT='upper';
+try{S.mk=localStorage.getItem('t001_mk')||'thai'}catch(e){S.mk='thai'}
+const save=()=>{try{localStorage.setItem('t001_mk',S.mk||'thai')}catch(e){}}; // เก็บเฉพาะตลาดที่เลือกล่าสุด (ค่าหน้าจอ) · ข้อมูลจริงอยู่ในฐานข้อมูล
+/* ---------- เชื่อมต่อฐานข้อมูลผ่าน API (server.js) ---------- */
+const API_BASE=window.API_BASE||'',TOK='t001_token';
+async function api(path,opt={}){const t=sessionStorage.getItem(TOK);
+  const r=await fetch(API_BASE+'/api'+path,{method:opt.method||'GET',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&path!=='/login'){sessionStorage.removeItem(TOK);gate(false);throw new Error('401')}
+  if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+async function load(){const j=await api('/state');S.orders=j.orders;S.seq=j.seq;S.cfg=j.cfg}
+let cT;function saveCfgSoon(){clearTimeout(cT);$('#sOk').textContent='กำลังบันทึก...';
+  cT=setTimeout(async()=>{try{const c=C();await api('/settings',{method:'PUT',body:{w3:c.w3,wd:c.wd,thai:c.thai,korea:c.korea}});$('#sOk').textContent='✓ บันทึกลงฐานข้อมูลแล้ว '+new Date().toLocaleTimeString('th-TH')}catch(e){$('#sOk').textContent='✗ บันทึกไม่สำเร็จ: '+e.message}},500)}
+const pad=n=>String(n);
+const MKN={thai:'Thai',korea:'Korea'};
+function C(){ // เลขรางวัลชุดเดียว (w3,wu,wd) + Rate แยกตลาด (thai=บาท, korea=วอน)
+  let c=S.cfg;
+  if(!c||!('w3' in c)){const t=(c&&c.thai)||{},k=(c&&c.korea)||{};
+    c=S.cfg={w3:t.w3||k.w3||'',wu:t.wu||k.wu||'',wd:t.wd||k.wd||'',
+      thai:{r3:t.r3??500,r2:t.r2??((S.rate&&S.rate.thai)||90)},korea:{r3:k.r3??500,r2:k.r2??((S.rate&&S.rate.korea)||90)}}}
+  return c}
+function items(){ // all lines incl. draft
+  const a=[];S.orders.filter(o=>!(D&&D.edit&&D.no===o.no)).forEach(o=>o.items.forEach(i=>a.push({...i,no:o.no})));
+  if(D)D.items.forEach(i=>a.push({...i,no:D.no}));return a}
+function agg(list){const m={};list.forEach(i=>{const k=i.type+'|'+i.num;(m[k]=m[k]||{type:i.type,num:i.num,sum:0,n:0});m[k].sum+=i.amt;m[k].n++});return Object.values(m).sort((a,b)=>b.sum-a.sum)}
+const TN={upper:'บน',down:'ล่าง',thai:'Thai',korea:'Korea'},UN={thai:'บาท',korea:'วอน'};
+const tag=t=>`<span class="tag ${t}">${TN[t]||t}</span>`;
+function syncType(){const three=$('#num').value.length===3;
+  document.querySelectorAll('input[name=ty]').forEach(r=>{r.disabled=three&&r.value==='down';r.checked=r.value===(three?'upper':UT)});
+  $('#tyNote').textContent=three?'เลข 3 หลัก → บังคับเป็น “บน” อัตโนมัติ':''}
+function setMk(m){S.mk=m;$('#mkTg').checked=m==='korea';save();render()}
+function render(){
+  $('#cDraft').classList.toggle('hide',!D);
+  if(D){$('#dNo').textContent=D.no;$('#dMk').innerHTML=`· ตั๋วที่เพิ่มต่อไป: ${tag(S.mk||'thai')} (${UN[S.mk||'thai']})${D.edit?' · กำลังแก้ไข':''}`;
+    $('#dRows').innerHTML=D.items.map((i,x)=>`<tr><td>${tag(i.market)}</td><td>${tag(i.type)}</td><td><b>${i.num}</b></td><td class="r">${fmt(i.amt)}</td><td><button class="g" onclick="del(${x})">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">ยังไม่มีตั๋ว</td></tr>';
+    $('#dTot').innerHTML=moneyRow(D.items);$('#bSubmit').disabled=!D.items.length;$('#bSubmit').textContent=D.edit?'บันทึกการแก้ไข':'บันทึกส่งตั๋ว';$('#bDel').classList.toggle('hide',!D.edit);$('#bDel').textContent='ลบ list นี้';$('#bDel')._c=0}
+  $('#bNew').disabled=!!D;
+  $('#oRows').innerHTML=S.orders.slice().reverse().map(o=>`<tr><td>${o.no}</td><td>${mkTags(o.items)}</td><td class="r">${o.items.length}</td><td class="r">${moneyRow(o.items)}</td><td><button class="g" ${D?'disabled':''} onclick="edit('${o.no}')">แก้ไข</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">ยังไม่มี</td></tr>';
+  const f=document.querySelector('input[name=fl]:checked').value,a=agg(items().filter(i=>!f||(f==='3'?i.num.length===3:i.type===f))),tot=a.reduce((s,r)=>s+r.sum,0),mx=a[0]?a[0].sum:1;
+  $('#dash').innerHTML=a.map((r,x)=>`<tr><td>${x+1}</td><td>${tag(r.type)}</td><td><b>${r.num}</b></td><td class="r">${fmt(r.sum)}</td><td class="r">${(r.sum/tot*100).toFixed(1)}</td><td style="width:70px"><div class="bar" style="width:${r.sum/mx*100}%;background:var(--${r.type==='upper'?'up':'dn'})"></div></td></tr>`).join('')||'<tr><td colspan=6 class="mu">ยังไม่มีข้อมูล</td></tr>';
+  syncType()
+}
+function del(x){D.items.splice(x,1);render()}
+function edit(no){if(D)return;const o=S.orders.find(q=>q.no===no);if(!o)return;D={no:o.no,at:o.at,edit:true,items:JSON.parse(JSON.stringify(o.items))};render();$('#cDraft').scrollIntoView({behavior:'smooth'});$('#num').focus()}
+$('#mkTg').onchange=function(){setMk(this.checked?'korea':'thai')};
+document.querySelectorAll('input[name=ty]').forEach(r=>r.onchange=()=>{UT=r.value});
+$('#bNew').onclick=async()=>{try{await load()}catch(e){if(e.message!=='401')alert('โหลดข้อมูลไม่สำเร็จ: '+e.message);return}D={no:pad(S.seq),items:[]};render();$('#num').focus()};
+$('#bAdd').onclick=()=>{if(!D)return;const n=$('#num').value.trim(),a=+$('#amt').value;let t=document.querySelector('input[name=ty]:checked').value;
+  if(!/^\d{1,3}$/.test(n)||!(a>0))return;
+  const num=n.length===3?n:n.padStart(2,'0');if(num.length===3)t='upper'; // 3 หลัก = upper เสมอ
+  const mk=S.mk||'thai',e=D.items.find(i=>i.market===mk&&i.type===t&&i.num===num);
+  e?e.amt+=a:D.items.push({market:mk,type:t,num,amt:a});D.items.sort((x,y)=>x.market<y.market?1:x.market>y.market?-1:x.type<y.type?1:x.type>y.type?-1:x.num.length-y.num.length||(x.num<y.num?-1:1));$('#num').value='';$('#amt').value='';render();$('#num').focus()};
+$('#amt').onkeydown=e=>{if(e.key==='Enter')$('#bAdd').click()};
+$('#num').onkeydown=e=>{if(e.key==='Enter')$('#amt').focus()};
+$('#num').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,3);syncType();if(this.value.length===3)$('#amt').focus()};
+$('#bCancel').onclick=()=>{D=null;render()};
+$('#bDel').onclick=async function(){if(!this._c){this._c=1;this.textContent='กดอีกครั้งเพื่อยืนยันลบ';return}try{await api('/orders/'+D.no,{method:'DELETE'});D=null;await load();render()}catch(e){if(e.message!=='401')alert('ลบไม่สำเร็จ: '+e.message)}};
+$('#bSubmit').onclick=async()=>{const b=$('#bSubmit');b.disabled=true;
+  try{const items=D.items.map(({market,type,num,amt})=>({market,type,num,amt}));
+    if(D.edit)await api('/orders/'+D.no,{method:'PUT',body:{items}});else await api('/orders',{method:'POST',body:{items}});
+    D=null;await load();render()}
+  catch(e){b.disabled=false;if(e.message!=='401')alert('บันทึกไม่สำเร็จ: '+e.message)}};
+document.querySelectorAll('input[name=fl]').forEach(r=>r.onchange=render);
+$('#tEntry').onclick=()=>tab('entry');$('#tSet').onclick=()=>tab('set');$('#tRep').onclick=()=>tab('rep');
+function tab(v){[['entry','#vEntry','#tEntry'],['set','#vSet','#tSet'],['rep','#vRep','#tRep']].forEach(([k,a,b])=>{$(a).classList.toggle('hide',k!==v);$(b).classList.toggle('on',k===v)});if(v==='rep')report();if(v==='set')setView()}
+
+/* ---------- ตั้งค่า ---------- */
+function setView(){
+  const c=C(),rc=m=>{const u=UN[m];return `<div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center"><span>Rate ${MKN[m]}</span>${tag(m)}</h2>
+    <h3>จ่ายรางวัล (${u} ต่อ 1 ${u})</h3>
+    <div class="row">
+     <div class="f"><label>รางวัล 3 หลัก (${u})</label><input type="number" min="0" step="any" data-m="${m}" data-k="r3" value="${c[m].r3}"></div>
+     <div class="f"><label>รางวัล บน, ล่าง 2 หลัก (${u})</label><input type="number" min="0" step="any" data-m="${m}" data-k="r2" value="${c[m].r2}"></div>
+    </div></div>`};
+  $('#setGrid').innerHTML=`<div class="card" style="grid-column:1/-1"><h2>🎯 เลขที่ถูกรางวัล <span class="mu" style="font-weight:400;font-size:12px">(ใช้ชุดเดียวกันทั้ง Thai และ Korea)</span></h2>
+    <div class="row">
+     <div class="f"><label>3 หลัก (บน)</label><input class="wn" data-k="w3" inputmode="numeric" maxlength="3" placeholder="000" value="${c.w3}"></div>
+     <div class="f"><label>2 หลัก บน <span class="mu">🔒 อัตโนมัติจาก 2 หลักท้ายของ 3 หลัก</span></label><input class="wn ro" data-k="wu" id="wuIn" readonly tabindex="-1" placeholder="00" value="${WU(c)}"></div>
+     <div class="f"><label>2 หลัก ล่าง</label><input class="wn" data-k="wd" inputmode="numeric" maxlength="2" placeholder="00" value="${c.wd}"></div>
+    </div><div class="row" style="margin-top:10px"><button class="g" onclick="clrW()">ล้างเลขรางวัล</button></div></div>`+rc('thai')+rc('korea')}
+const WU=c=>String(c.w3||'').length===3?c.w3.slice(1):''; // 2 หลัก บน = 2 หลักท้ายของ 3 หลัก
+function clrW(){const c=C();c.w3=c.wu=c.wd='';saveCfgSoon();setView()}
+$('#vSet').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||k==='wu')return;const c=C();
+  if(k[0]==='w'){t.value=t.value.replace(/\D/g,'').slice(0,k==='w3'?3:2);c[k]=t.value;if(k==='w3'){c.wu=WU(c);$('#wuIn').value=c.wu}}else{c[t.dataset.m][k]=Math.max(0,+t.value||0)}
+  saveCfgSoon()});
+
+/* ---------- ผลรางวัล ---------- */
+function res(i){const c=C(),th=i.num.length===3,w=String((th?c.w3:i.type==='upper'?WU(c):c.wd)||''),set=w.length===(th?3:2),r=c[i.market]||{};
+  return{set,win:set&&i.num===w&&(!th||i.type==='upper'),rate:+(th?r.r3:r.r2)||0}}
+const sum=a=>a.reduce((x,i)=>x+i.amt,0);
+function calc(a){const w=a.filter(i=>i.set&&i.win),l=a.filter(i=>i.set&&!i.win),p=a.filter(i=>!i.set),sw=sum(w),sl=sum(l),pay=w.reduce((x,i)=>x+i.amt*i.rate,0);
+  return{n:a.length,nw:w.length,nl:l.length,np:p.length,sw,sl,sp:sum(p),pay,base:sw+sl,pnl:sw+sl-pay}}
+const sg=n=>(n>0?'+':'')+fmt(n),cl=n=>n>=0?'ok':'bad',pc=r=>r.base?`${r.pnl>=0?'+':''}${(r.pnl/r.base*100).toFixed(1)}%`:'–';
+const MKS=['thai','korea'];
+function moneyRow(a){const p=MKS.filter(m=>a.some(i=>i.market===m)).map(m=>`${fmt(sum(a.filter(i=>i.market===m)))} ${UN[m]}`);return `<span class="mrow">${p.length?p.join('<i>|</i>'):'0'}</span>`}
+const mkTags=a=>MKS.filter(m=>a.some(i=>i.market===m)).map(tag).join(' ');
+
+function report(){
+  const all=S.orders.flatMap(o=>o.items.map(i=>({...i,no:o.no}))).map(i=>({...i,...res(i)}));
+  let h=`<div class="kpi"><div>จำนวน List<b>${S.orders.length}</b></div><div>จำนวนตั๋ว<b>${all.length}</b></div><div>ยอดขายรวม<b>${moneyRow(all)}</b></div></div>`;
+  if(!all.length){$('#vRep').innerHTML=h+'<div class="card mu">ยังไม่มีข้อมูล – ส่ง list อย่างน้อย 1 รายการ</div>';return}
+  const cats=[['3 หลัก','upper',3],['2 หลัก','upper',2],['2 หลัก','down',2]],c=C(),pend=all.filter(i=>!i.set).length;
+  if(pend)h+=`<div class="warn"><span>⚠️ มีตั๋ว ${pend} ใบที่ยังไม่ได้ตั้งเลขรางวัล – นับเป็น “รอผล” และไม่รวมในกำไร/ขาดทุน</span><button id="bGoSet">ไปหน้าตั้งค่า</button></div>`;
+  // การ์ดสรุปแยกตลาด (หน่วยเงินต่างกัน จึงไม่รวมบาทกับวอนเข้าด้วยกัน)
+  h+='<div class="grid">'+MKS.map(m=>{const a=all.filter(i=>i.market===m),u=UN[m],T=calc(a);
+    if(!a.length)return `<div class="card"><h2>${tag(m)} ผลรางวัล · กำไร/ขาดทุน (${u})</h2><div class="mu">ยังไม่มีตั๋ว</div></div>`;
+    return `<div class="card"><h2>${tag(m)} ผลรางวัล · กำไร/ขาดทุน (${u})</h2>
+    <div class="kpi"><div>ตั๋วถูกรางวัล<b class="ok">${T.nw}</b></div><div>ตั๋วไม่ถูกรางวัล<b>${T.nl}</b></div><div>ยอดซื้อที่ถูก<b>${fmt(T.sw)}</b></div><div>ยอดซื้อที่ไม่ถูก<b>${fmt(T.sl)}</b></div><div class="pay">จ่ายรางวัล (${u})<b>${fmt(T.pay)} ${u}</b></div><div>${T.pnl>=0?'กำไร':'ขาดทุน'}<b class="${cl(T.pnl)}">${T.base?sg(T.pnl):'–'}</b></div><div>% ${T.pnl>=0?'กำไร':'ขาดทุน'}<b class="${cl(T.pnl)}">${pc(T)}</b></div></div>
+    ${T.np?`<div class="mu" style="font-size:12px">รอผล ${T.np} ใบ (ยอด ${fmt(T.sp)} ${u})</div>`:''}</div>`}).join('')+'</div>';
+  // ตารางรายละเอียด
+  let rows='';
+  MKS.forEach(m=>{const am=all.filter(i=>i.market===m);if(!am.length)return;
+    cats.forEach(([lb,ty,L])=>{const a=am.filter(i=>i.type===ty&&i.num.length===L);if(!a.length)return;
+      const r=calc(a),wn=L===3?c.w3:ty==='upper'?WU(c):c.wd,set=String(wn||'').length===L;
+      rows+=`<tr><td>${tag(m)}</td><td>${lb} ${tag(ty)}</td><td>${set?`<b>${wn}</b>`:'<span class="mu">รอผล</span>'}</td><td class="r">${+(L===3?c[m].r3:c[m].r2)||0}</td><td class="r">${r.n}</td><td class="r ok">${r.nw}</td><td class="r">${r.nl}${r.np?` <span class="mu">(+${r.np} รอผล)</span>`:''}</td><td class="r">${fmt(r.sw)}</td><td class="r">${fmt(r.sl)}</td><td class="r po">${fmt(r.pay)}</td><td class="r ${cl(r.pnl)}">${r.base?sg(r.pnl):'–'}</td><td class="r ${cl(r.pnl)}">${pc(r)}</td></tr>`});
+    const T=calc(am);
+    rows+=`<tr class="tot"><td colspan="4">รวม ${MKN[m]} (${UN[m]})</td><td class="r">${T.n}</td><td class="r ok">${T.nw}</td><td class="r">${T.nl}${T.np?` <span class="mu">(+${T.np} รอผล)</span>`:''}</td><td class="r">${fmt(T.sw)}</td><td class="r">${fmt(T.sl)}</td><td class="r po">${fmt(T.pay)}</td><td class="r ${cl(T.pnl)}">${T.base?sg(T.pnl):'–'}</td><td class="r ${cl(T.pnl)}">${pc(T)}</td></tr>`});
+  h+=`<div class="card"><h2>รายละเอียดผลรางวัล <span class="mu" style="font-weight:400;font-size:12px">(คำนวณจากเลขรางวัลและ Rate ในหน้าตั้งค่า)</span></h2>
+  <div class="sc"><table><thead><tr><th>ตลาด</th><th>ประเภท</th><th>เลขรางวัล</th><th class="r">Rate</th><th class="r">ตั๋ว</th><th class="r">ถูก</th><th class="r">ไม่ถูก</th><th class="r">ยอดซื้อที่ถูก</th><th class="r">ยอดซื้อที่ไม่ถูก</th><th class="r">จ่ายรางวัล</th><th class="r">กำไร/ขาดทุน</th><th class="r">%</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="mu" style="font-size:12px;margin-top:8px">กำไร/ขาดทุน = (ยอดซื้อที่ถูก + ยอดซื้อที่ไม่ถูก) − จ่ายรางวัล · % = กำไร/ขาดทุน ÷ ยอดขายที่ประกาศผลแล้ว · Thai = บาท, Korea = วอน (ไม่รวมสกุลเงินเข้าด้วยกัน)</div></div>`;
+  // ตั๋วที่ถูกรางวัล แยก Thai / Korea พร้อมสรุปยอด
+  const W=all.filter(i=>i.win).sort((a,b)=>b.amt*b.rate-a.amt*a.rate);
+  h+='<div class="grid">'+MKS.map(m=>{const a=W.filter(i=>i.market===m),u=UN[m],bs=sum(a),py=a.reduce((x,i)=>x+i.amt*i.rate,0);
+    return `<div class="card"><h2>🏆 ตั๋วที่ถูกรางวัล ${tag(m)} <span class="mu" style="font-weight:400;font-size:12px">(${a.length} ใบ)</span></h2>
+    <div class="sc"><table><thead><tr><th>List</th><th>ประเภท</th><th>เลข</th><th class="r">ยอดซื้อ</th><th class="r">Rate</th><th class="r">จ่าย</th></tr></thead><tbody>${a.map(i=>`<tr><td>${i.no}</td><td>${tag(i.type)}</td><td><b>${i.num}</b></td><td class="r">${fmt(i.amt)}</td><td class="r">${i.rate}</td><td class="r po">${fmt(i.amt*i.rate)}</td></tr>`).join('')||'<tr><td colspan=6 class="mu">ไม่มีตั๋วถูกรางวัล</td></tr>'}${a.length?`<tr class="tot"><td colspan="3">รวม (${u})</td><td class="r">${fmt(bs)}</td><td></td><td class="r po">${fmt(py)} ${u}</td></tr>`:''}</tbody></table></div></div>`}).join('')+'</div>';
+  h+='<div class="grid">';
+  ['upper','down'].forEach(t=>{
+    const L=all.filter(i=>i.type===t),s=sum(L),m={};
+    L.forEach(i=>{const e=m[i.num]=m[i.num]||{num:i.num,sum:0,n:0,w:0};e.sum+=i.amt;e.n++;if(i.win)e.w++});
+    const r=Object.values(m).sort((a,b)=>b.sum-a.sum),mx=r[0]?r[0].sum:1;
+    h+=`<div class="card"><h2>${tag(t)} สรุปยอดรวม</h2>
+    <div class="kpi"><div>ยอดรวม<b>${moneyRow(L)}</b></div><div>เลขที่ถูกซื้อ<b>${r.length}</b></div></div>
+    <div class="sc"><table><thead><tr><th>#</th><th>เลข</th><th class="r">ตั๋ว</th><th class="r">ยอดรวม</th><th class="r">%</th><th></th></tr></thead><tbody>${r.map((x,k)=>`<tr><td>${k+1}</td><td><b>${x.num}</b>${x.w?' 🏆':''}</td><td class="r">${x.n}</td><td class="r">${fmt(x.sum)}</td><td class="r">${(x.sum/s*100).toFixed(1)}</td><td style="width:70px"><div class="bar" style="width:${x.sum/mx*100}%;background:var(--${t==='upper'?'up':'dn'})"></div></td></tr>`).join('')||'<tr><td colspan=6 class="mu">ไม่มีข้อมูล</td></tr>'}</tbody></table></div></div>`});
+  h+='</div>';
+  const ls=S.orders.map(o=>`<tr><td>${o.no}</td><td>${mkTags(o.items)}</td><td class="r">${o.items.length}</td><td class="r">${moneyRow(o.items)}</td></tr>`).join('');
+  const tt=MKS.map(m=>{const a=all.filter(i=>i.market===m);return a.length?`<tr><td colspan=2><b>รวม ${MKN[m]}</b></td><td class="r"><b>${a.length}</b></td><td class="r"><b>${fmt(sum(a))} ${UN[m]}</b></td></tr>`:''}).join('');
+  h+=`<div class="card"><h2>สรุปรายการสั่งซื้อ</h2><div class="sc"><table><thead><tr><th>List</th><th>ตลาด</th><th class="r">ตั๋ว</th><th class="r">ยอด</th></tr></thead><tbody>${ls}${tt}</tbody></table></div><div class="row" style="margin-top:10px"><button class="x" id="bReset">ล้างข้อมูลทั้งหมด</button></div></div>`;
+  $('#vRep').innerHTML=h;if($('#bGoSet'))$('#bGoSet').onclick=()=>tab('set');
+  let k=0;$('#bReset').onclick=async function(){if(!k){k=1;this.textContent='กดอีกครั้งเพื่อยืนยัน';return}try{await api('/orders',{method:'DELETE'});D=null;await load();render();report()}catch(e){if(e.message!=='401')alert('ล้างข้อมูลไม่สำเร็จ: '+e.message)}}
+}
+/* ---------- LOGIN (ตรวจสอบที่เซิร์ฟเวอร์ + ฐานข้อมูล) ---------- */
+function gate(ok){$('#login').classList.toggle('hide',ok);$('#app').classList.toggle('hide',!ok);if(ok)render();else{$('#lgP').value='';$('#lgU').focus()}}
+async function enter(){try{await load();gate(true)}catch(e){if(e.message!=='401'){sessionStorage.removeItem(TOK);gate(false);$('#lgE').textContent='เชื่อมต่อฐานข้อมูลไม่ได้: '+e.message}}}
+async function doLogin(){const u=$('#lgU').value.trim(),p=$('#lgP').value;$('#lgB').disabled=true;
+  try{const j=await api('/login',{method:'POST',body:{username:u,password:p}});sessionStorage.setItem(TOK,j.token);$('#lgE').textContent='';await enter()}
+  catch(e){$('#lgE').textContent=e.message;$('#lgP').value='';$('#lgP').focus()}
+  $('#lgB').disabled=false}
+$('#lgB').onclick=doLogin;
+$('#lgU').onkeydown=e=>{if(e.key==='Enter')$('#lgP').focus()};
+$('#lgP').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+$('#bOut').onclick=()=>{sessionStorage.removeItem(TOK);S.orders=[];S.cfg=null;D=null;$('#lgU').value='';gate(false)};
+$('#mkTg').checked=S.mk==='korea';
+if(sessionStorage.getItem(TOK))enter();else gate(false);
+</script>
+</body>
+</html>

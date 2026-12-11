@@ -1,0 +1,19 @@
+{
+  "name": "happynum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HAPPY-NUM ระบบบันทึกตั๋วทายตัวเลข (Express + TiDB Cloud)",
+  "main": "server.js",
+  "scripts": {
+    "init": "node db/init.js",
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0"
+  }
+}
